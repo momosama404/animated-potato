@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff5df" />
+    <title>Potato Party!</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif;
+        background: #fff5df;
+        color: #493523;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 50% 105%, #ffe1a8 0 25%, transparent 25.2%),
+          linear-gradient(160deg, #fff8e9, #ffedcd);
+      }
+
+      main {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 0.6rem;
+        padding: 2rem 1rem 3rem;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.4rem, 8vw, 4.5rem);
+        letter-spacing: -0.07em;
+        color: #8a5125;
+      }
+
+      p {
+        margin: 0;
+        color: #9c7653;
+        font-size: clamp(1rem, 3vw, 1.2rem);
+      }
+
+      .stage {
+        position: relative;
+        width: min(76vw, 360px);
+        margin: 0.2rem 0 0.4rem;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      .shadow {
+        position: absolute;
+        bottom: 12%;
+        left: 23%;
+        width: 54%;
+        height: 9%;
+        border-radius: 50%;
+        background: #a76b3540;
+        filter: blur(7px);
+        animation: shadow 1.7s ease-in-out infinite;
+      }
+
+      .potato {
+        position: relative;
+        z-index: 1;
+        width: 74%;
+        overflow: visible;
+        animation: hop 1.7s ease-in-out infinite;
+        filter: drop-shadow(0 13px 10px #8d552426);
+      }
+
+      .arm {
+        transform-box: fill-box;
+        transform-origin: center top;
+        animation: wave 0.65s ease-in-out infinite alternate;
+      }
+
+      .arm.right {
+        animation-delay: -0.4s;
+      }
+
+      .eye {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: blink 4s infinite;
+      }
+
+      .sparkle {
+        position: absolute;
+        color: #e6a637;
+        font-size: clamp(1.3rem, 5vw, 2rem);
+        animation: twinkle 1.3s ease-in-out infinite alternate;
+      }
+
+      .sparkle.one {
+        top: 24%;
+        left: 7%;
+      }
+
+      .sparkle.two {
+        top: 34%;
+        right: 7%;
+        animation-delay: -0.7s;
+      }
+
+      .sparkle.three {
+        right: 17%;
+        bottom: 20%;
+        font-size: 1.2rem;
+        animation-delay: -0.3s;
+      }
+
+      .badge {
+        padding: 0.65rem 1.15rem;
+        border: 2px solid #f1d6a5;
+        border-radius: 999px;
+        background: #fffaf0;
+        box-shadow: 0 4px 0 #f1d6a5;
+        color: #8a5125;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      @keyframes hop {
+        0%, 100% { transform: translateY(3px) rotate(-4deg); }
+        50% { transform: translateY(-17px) rotate(4deg); }
+      }
+
+      @keyframes shadow {
+        0%, 100% { transform: scaleX(0.82); opacity: 0.48; }
+        50% { transform: scaleX(1.12); opacity: 0.2; }
+      }
+
+      @keyframes wave {
+        from { transform: rotate(-24deg); }
+        to { transform: rotate(30deg); }
+      }
+
+      @keyframes blink {
+        0%, 45%, 48%, 100% { transform: scaleY(1); }
+        46.5% { transform: scaleY(0.08); }
+      }
+
+      @keyframes twinkle {
+        from { transform: scale(0.75) rotate(-12deg); opacity: 0.55; }
+        to { transform: scale(1.15) rotate(12deg); opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Potato party!</h1>
+      <p>A little spud with a lot of wiggle.</p>
+      <div class="stage" role="img" aria-label="A happy potato hopping and waving">
+        <span class="sparkle one" aria-hidden="true">✦</span>
+        <span class="sparkle two" aria-hidden="true">✦</span>
+        <span class="sparkle three" aria-hidden="true">✧</span>
+        <div class="shadow" aria-hidden="true"></div>
+        <svg class="potato" viewBox="0 0 260 290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="spud" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#f8cf82" />
+              <stop offset=".55" stop-color="#d99447" />
+              <stop offset="1" stop-color="#b96e35" />
+            </linearGradient>
+            <linearGradient id="shine" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#fff3c9" stop-opacity=".8" />
+              <stop offset="1" stop-color="#fff3c9" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Waving arms sit behind the potato body. -->
+          <path class="arm" d="M56 157 C34 157 27 177 18 190" fill="none" stroke="#bc743b" stroke-width="13" stroke-linecap="round" />
+          <path class="arm right" d="M204 154 C227 151 230 130 238 116" fill="none" stroke="#bc743b" stroke-width="13" stroke-linecap="round" />
+          <path d="M92 235 Q80 259 72 271 M166 235 Q179 255 190 266" fill="none" stroke="#a96132" stroke-width="15" stroke-linecap="round" />
+          <ellipse cx="132" cy="145" rx="91" ry="112" transform="rotate(8 132 145)" fill="url(#spud)" />
+          <ellipse cx="96" cy="87" rx="31" ry="45" transform="rotate(33 96 87)" fill="url(#shine)" />
+          <g fill="#9d5a31" opacity=".58">
+            <ellipse cx="74" cy="129" rx="5" ry="3" transform="rotate(-25 74 129)" />
+            <ellipse cx="185" cy="105" rx="6" ry="3.5" transform="rotate(20 185 105)" />
+            <ellipse cx="177" cy="187" rx="4" ry="3" />
+            <ellipse cx="104" cy="214" rx="5" ry="3" transform="rotate(18 104 214)" />
+            <ellipse cx="140" cy="72" rx="4" ry="2.5" />
+            <ellipse cx="62" cy="177" rx="3.5" ry="2.5" />
+          </g>
+          <g fill="#51331f">
+            <ellipse class="eye" cx="105" cy="143" rx="6" ry="9" />
+            <ellipse class="eye" cx="158" cy="139" rx="6" ry="9" />
+          </g>
+          <ellipse cx="82" cy="160" rx="11" ry="6" fill="#ed8b72" opacity=".7" />
+          <ellipse cx="181" cy="156" rx="11" ry="6" fill="#ed8b72" opacity=".7" />
+          <path d="M119 164 Q132 179 146 162" fill="none" stroke="#63391f" stroke-width="5" stroke-linecap="round" />
+          <path d="M122 168 Q132 175 142 168" fill="none" stroke="#fff1d2" stroke-width="3" stroke-linecap="round" />
+          <path d="M18 191 Q7 184 10 174 M18 191 Q6 192 5 201 M238 116 Q250 112 251 102 M238 116 Q251 121 257 114" fill="none" stroke="#bc743b" stroke-width="8" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="badge">🥔 &nbsp; certified cutie &nbsp; 🥔</div>
+    </main>
+  </body>
+</html>
